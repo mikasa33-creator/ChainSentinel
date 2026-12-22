@@ -23,7 +23,7 @@ def calculate_risk_report(
     max_safe_tax_percent: float = 10.0,
     max_bundler_supply_percent: float = 15.0,
 ) -> SecurityReport:
-    """Return a transparent heuristic score from 0 to 100."""
+    """Menghitung skor risiko 0 (bersih secara dasar) hingga 100 (sangat berbahaya)."""
     hp = honeypot or HoneypotSimResult()
     bd = bundler or BundlerCheckResult()
     score = 0
@@ -31,38 +31,41 @@ def calculate_risk_report(
 
     if deployer_blacklisted:
         score += 80
-        reasons.append(f"Deployer masuk blacklist lokal ({deployer_note or 'unverified'})")
+        reasons.append(f"Deployer masuk blacklist lokal ({deployer_note or 'serial rugger'})")
 
+    # Risiko LP
     if "LP_NOT_BURNED" in lp.flags:
         score += 30
-        reasons.append("LP belum di-burn; verifikasi locker secara manual")
+        reasons.append("LP belum di-burn (periksa locker manual)")
     elif "LP_PARTIAL_BURN" in lp.flags:
         score += 20
-        reasons.append("LP hanya di-burn sebagian")
+        reasons.append("LP hanya di-burn sebagian (risiko partial rug)")
     if "LP_ZERO_SUPPLY" in lp.flags or "LP_EMPTY_RESERVE" in lp.flags:
         score += 10
-        reasons.append("LP kosong atau belum memiliki cadangan")
+        reasons.append("LP masih kosong (tunggu re-check)")
     if "NON_WRAPPED_NATIVE_PAIR" in lp.flags:
         score += 10
-        reasons.append("Pair bukan wrapped-native standar")
+        reasons.append("Bukan pair WETH/native standar")
 
+    # Risiko kontrak / bytecode
     if not contract.is_contract:
         score += 100
-        reasons.append("Alamat bukan smart contract")
+        reasons.append("Alamat bukan kontrak pintar")
     if contract.has_delegatecall or contract.has_callcode:
         score += 35
-        reasons.append("Bytecode memuat DELEGATECALL/CALLCODE")
+        reasons.append("Bytecode memuat DELEGATECALL/CALLCODE (indikasi proxy/upgradeable)")
     if contract.has_selfdestruct:
         score += 40
         reasons.append("Bytecode memuat SELFDESTRUCT")
     if contract.owner_renounced is False:
         score += 15
-        reasons.append("Ownership masih aktif")
+        reasons.append("Ownership masih aktif (rawan ubah pajak/blacklist)")
 
+    # Risiko simulasi honeypot (jika aktif)
     if hp.simulated:
         if hp.can_sell is False:
             score += 90
-            reasons.append("Simulasi jual gagal; indikasi honeypot")
+            reasons.append("Simulasi jual GAGAL (terindikasi honeypot)")
         if (hp.buy_tax_percent or 0) > max_safe_tax_percent:
             score += 25
             reasons.append(f"Buy tax tinggi ({hp.buy_tax_percent:.1f}%)")
@@ -70,13 +73,16 @@ def calculate_risk_report(
             score += 35
             reasons.append(f"Sell tax tinggi ({hp.sell_tax_percent:.1f}%)")
 
+    # Risiko bundler (jika aktif)
     if bd.checked:
         if (bd.same_block_supply_pct or 0) > max_bundler_supply_percent:
             score += 35
-            reasons.append(f"Same-block supply tinggi ({bd.same_block_supply_pct:.1f}%)")
+            reasons.append(
+                f"Same-block bundler tinggi ({bd.same_block_supply_pct:.1f}% suplai)"
+            )
         if bd.suspected_splitter_funding:
             score += 30
-            reasons.append("Ada indikasi cluster pendanaan wallet")
+            reasons.append("Terdeteksi cluster pendanaan wallet splitter")
 
     score = min(100, max(0, score))
     if score >= 70:
