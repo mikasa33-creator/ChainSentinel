@@ -1,3 +1,4 @@
+# Environment & secrets (JANGAN PERNAH upload ke GitHub!)
 .env
 .env.local
 .env.*.local
@@ -7,8 +8,11 @@
 *seed*
 *mnemonic*
 wallet*.json
+
+# Python
 __pycache__/
 *.py[cod]
+*$py.class
 .venv/
 venv/
 env/
@@ -17,6 +21,8 @@ env/
 *.egg-info/
 dist/
 build/
+
+# Database & runtime data
 data/*.db
 data/*.sqlite
 data/*.sqlite3
@@ -24,6 +30,8 @@ data/*.db-journal
 data/*.db-wal
 logs/*.log
 *.tmp
+
+# OS / Editor
 .DS_Store
 Thumbs.db
 .vscode/
