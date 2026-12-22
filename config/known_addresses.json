@@ -4,7 +4,7 @@
     "0x000000000000000000000000000000000000dEaD"
   ],
   "notes": {
-    "cex_hot_wallets": "Tambahkan referensi hot wallet CEX ke whitelist lokal; jangan masukkan ke blacklist."
+    "cex_hot_wallets": "Masukkan alamat Hot Wallet CEX ke tabel whitelist DB agar tidak pernah ter-blacklist."
   },
   "trusted_lockers_placeholder": {
     "base": [],
