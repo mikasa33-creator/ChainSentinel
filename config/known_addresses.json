@@ -1,0 +1,14 @@
+{
+  "burn_addresses": [
+    "0x0000000000000000000000000000000000000000",
+    "0x000000000000000000000000000000000000dEaD"
+  ],
+  "notes": {
+    "cex_hot_wallets": "Tambahkan referensi hot wallet CEX ke whitelist lokal; jangan masukkan ke blacklist."
+  },
+  "trusted_lockers_placeholder": {
+    "base": [],
+    "ethereum": [],
+    "bsc": []
+  }
+}
