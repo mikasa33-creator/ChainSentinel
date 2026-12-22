@@ -1,0 +1,64 @@
+{
+  "base": {
+    "name": "Base Mainnet",
+    "type": "evm",
+    "chain_id": 8453,
+    "rpc_env": "RPC_URL_BASE",
+    "wss_env": "RPC_URL_BASE_WSS",
+    "default_rpc": "https://mainnet.base.org",
+    "explorer_url": "https://basescan.org",
+    "dexscreener_slug": "base",
+    "wrapped_native": "0x4200000000000000000000000000000000000006",
+    "wrapped_symbol": "WETH",
+    "dex_factories": {
+      "uniswap_v2": "0x8909Dc15e40173Ff4699343b6eB8132c65e18eC6"
+    },
+    "block_time_seconds": 2.0
+  },
+  "ethereum": {
+    "name": "Ethereum Mainnet",
+    "type": "evm",
+    "chain_id": 1,
+    "rpc_env": "RPC_URL_ETHEREUM",
+    "wss_env": "",
+    "default_rpc": "",
+    "explorer_url": "https://etherscan.io",
+    "dexscreener_slug": "ethereum",
+    "wrapped_native": "0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2",
+    "wrapped_symbol": "WETH",
+    "dex_factories": {
+      "uniswap_v2": "0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f"
+    },
+    "block_time_seconds": 12.0
+  },
+  "bsc": {
+    "name": "BNB Smart Chain",
+    "type": "evm",
+    "chain_id": 56,
+    "rpc_env": "RPC_URL_BSC",
+    "wss_env": "",
+    "default_rpc": "",
+    "explorer_url": "https://bscscan.com",
+    "dexscreener_slug": "bsc",
+    "wrapped_native": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+    "wrapped_symbol": "WBNB",
+    "dex_factories": {
+      "pancakeswap_v2": "0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73"
+    },
+    "block_time_seconds": 3.0
+  },
+  "solana": {
+    "name": "Solana Mainnet (Planned)",
+    "type": "solana",
+    "chain_id": null,
+    "rpc_env": "RPC_URL_SOLANA",
+    "wss_env": "",
+    "default_rpc": "",
+    "explorer_url": "https://solscan.io",
+    "dexscreener_slug": "solana",
+    "wrapped_native": "So11111111111111111111111111111111111111112",
+    "wrapped_symbol": "SOL",
+    "dex_factories": {},
+    "block_time_seconds": 0.4
+  }
+}
