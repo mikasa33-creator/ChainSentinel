@@ -1,19 +1,16 @@
-# Panduan Dokumentasi Alur Dana
+# Panduan Pelacakan Dana Rug Pull (Basescan / EVM Explorer)
 
-Gunakan explorer resmi jaringan dan catat setiap temuan dengan transaction hash.
+1. **Identifikasi Wallet Deployer:** Tempel Token CA di `basescan.org`, cek *Contract Creator*, serta pengirim transaksi `PairCreated` dan `addLiquidity`.
+2. **Temukan Transaksi Penarikan / Dump:** Periksa tab *Transactions* (`removeLiquidity`), **Internal Transactions** (ETH yang keluar lewat kontrak/router), dan *Token Transfers (ERC-20)*.
+3. **Forward Tracing (Ke Depan):** Ikuti aliran keluar (*OUT*) satu *hop* demi satu *hop*. Waspadai pola *split-and-consolidate*, *peeling chain*, dan *swap* perantara.
+4. **Lompatan Bridge:** Jika dana masuk kontrak *bridge* (Across, Stargate, Hop, LI.FI, official bridge), buka detail transaksi untuk menemukan jaringan tujuan dan lanjutkan pelacakan di explorer jaringan tersebut.
+5. **Bedakan CEX Deposit Address vs Hot Wallet:**
+   - **Alamat A (Deposit Address):** Biasanya tanpa label, riwayat sedikit, menyapu (*sweep*) dana dalam hitungan menit/jam ke Hot Wallet → **bukti terkuat untuk dilaporkan**.
+   - **Alamat B (Hot Wallet CEX):** Berlabel resmi (Binance, Coinbase, OKX, Bybit, dll.), ratusan ribu transaksi → **jangan dimasukkan ke blacklist lokal**.
+6. **Backward Tracing (Ke Belakang):** Periksa pengirim dana gas pertama (*Funded By*) milik deployer dan bundler utama untuk mengungkap *wallet splitter* / sindikat *serial rugger*.
 
-1. Catat alamat kontrak, pair, deployer, dan transaksi pembentukan pool.
-2. Periksa transaksi perubahan atau penarikan likuiditas.
-3. Catat transfer token dan aset native yang relevan.
-4. Ikuti transaksi lintas kontrak/bridge dengan mencatat chain tujuan dan hash terkait.
-5. Bedakan alamat deposit dan hot wallet exchange; gunakan label yang dapat diverifikasi.
-6. Catat sumber pendanaan awal deployer sebagai petunjuk investigasi, bukan bukti tunggal.
-
-## Format bukti
-- Chain dan block number
-- Token contract dan pair address
-- Deployer/funding address
-- Transaction hash
-- Waktu UTC
-- Ringkasan fakta dan tautan explorer
-- Tingkat keyakinan serta hal yang belum terverifikasi
+## Format Bukti Pelaporan (Basescan / Chainabuse)
+- Token CA & Pair LP
+- Rantai alamat: `Funding Wallet -> Deployer -> Hop 1, 2... -> CEX Deposit Address`
+- Tx hash bukti utama (penarikan LP/dump, kirim ke deposit address, sweep ke Hot Wallet)
+- Ringkasan aset, nominal, nama CEX tujuan, dan waktu (UTC)
