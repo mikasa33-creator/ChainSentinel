@@ -1,7 +1,7 @@
 [project]
 name = "chain-sentinel"
 version = "0.1.0"
-description = "Read-only multi-chain crypto security radar with shadow-mode tracking."
+description = "Multi-chain crypto token security radar, anti-rug pull analyzer, and shadow-mode sniper foundation."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
